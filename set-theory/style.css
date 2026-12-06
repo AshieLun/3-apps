@@ -1,0 +1,44 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f4f6fb; --bg-panel: #ffffff; --bg-input: #f1f4f9; --border: #dce2ee;
+  --accent1: #5b52f5; --text-primary: #171a2c; --text-secondary: #4d5670; --text-muted: #828ca6;
+}
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; }
+
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 4px; font-size: .78rem; font-weight: 600; font-family: 'Fira Code', monospace; }
+.tag-green  { background: #eafaf1; color: #1e9e5a; border: 1px solid #a9dfbf; }
+.tag-red    { background: #fdedec; color: #dc3545; border: 1px solid #f5b7b1; }
+.tag-blue   { background: #eaf4fb; color: #2980b9; border: 1px solid #aed6f1; }
+.tag-purple { background: #f2f0ff; color: #5b52f5; border: 1px solid #c5bfff; }
+
+.inner-page { max-width: 1060px; margin: 0 auto; padding: 24px 20px 60px; }
+.page-topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: #fff; border: 1px solid var(--border); color: var(--text-secondary); padding: 7px 14px; border-radius: 4px; font-size: .84rem; font-weight: 500; transition: all .15s ease; }
+.back-btn:hover { border-color: var(--accent1); color: var(--accent1); background: #f2f0ff; }
+.page-title { font-size: 1.45rem; font-weight: 700; }
+.page-title span { color: var(--accent1); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+.panel-title { font-size: .72rem; font-weight: 700; letter-spacing: .10em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+.input-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.input-label { font-size: .85rem; color: var(--text-secondary); min-width: 28px; font-weight: 600; font-family: 'Fira Code', monospace; }
+input[type="text"] { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); padding: 9px 12px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: .92rem; outline: none; flex: 1; min-width: 160px; transition: border-color .15s ease, background .15s ease; }
+input[type="text"]:focus { border-color: var(--accent1); background: #fff; }
+
+.btn { padding: 8px 14px; border-radius: 4px; border: 1px solid transparent; cursor: pointer; font-family: inherit; font-size: .84rem; font-weight: 600; transition: all .15s ease; white-space: nowrap; }
+.btn-secondary { background: #fff; border: 1px solid var(--border); color: var(--text-secondary); }
+.btn-secondary:hover { border-color: var(--accent1); color: var(--accent1); background: #f2f0ff; }
+.btn-sm { padding: 5px 10px; font-size: .79rem; }
+.btn.active-op { background: #f2f0ff; border-color: var(--accent1); color: var(--accent1); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.result-box { background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; padding: 12px 14px; font-family: 'Fira Code', monospace; font-size: .88rem; min-height: 44px; word-break: break-word; line-height: 1.6; }
+.result-label { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+#venn-canvas { display: block; margin: 0 auto; border-radius: 5px; max-width: 100%; border: 1px solid var(--border); background: #fafbfc; }
+
+@media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .inner-page { padding: 14px 12px 44px; } .panel { padding: 14px 12px; } .page-title { font-size: 1.2rem; } }
+@media (hover: none) and (pointer: coarse) { .btn { min-height: 40px; } input[type="text"] { font-size: 16px; } }

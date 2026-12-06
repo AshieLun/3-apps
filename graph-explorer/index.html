@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graph Explorer — Discrete Math I</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="inner-page">
+    <div class="page-topbar">
+      <div class="topbar-left">
+        <a class="back-btn" href="../index.html">&larr; Home</a>
+        <div class="page-title">Graph <span>Explorer</span></div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="resetGraph()">Reset</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Formal Graph G = (V, E)</span>
+        <div class="toggle-row">
+          <span class="toggle-label" id="directedLabel">Undirected</span>
+          <label class="switch"><input type="checkbox" id="directedToggle" /><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="chip-row" id="graph-presets" style="margin-bottom:12px;"></div>
+      <div class="input-row">
+        <span class="input-label">V =</span>
+        <input type="text" id="graph-V-input" placeholder="A, B, C, D" />
+      </div>
+      <div class="input-row">
+        <span class="input-label">E =</span>
+        <input type="text" id="graph-E-input" placeholder="{A,B}, {B,C}, {C,D}" />
+        <button type="button" class="btn btn-primary" onclick="applyFormalGraph()">Apply</button>
+      </div>
+    </div>
+
+    <div class="graph-layout">
+      <div class="panel" style="margin-bottom:0; padding:12px;">
+        <div class="panel-title">
+          <span>Graph Canvas</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="removeLastEdge()">&minus; Edge</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="removeLastNode()">&minus; Vertex</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearGraph()">Clear</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="graph-canvas" width="640" height="390"></canvas>
+          <div class="canvas-status">
+            <span id="graph-hint">Click empty: +Vertex &middot; Click 2: +Edge &middot; Drag: Move</span>
+            <span id="graph-mode-tag">G = (V, E)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-title">Applications</div>
+        <div class="input-row" style="margin-bottom:8px;">
+          <span class="input-label" style="min-width:44px;">Start</span>
+          <select id="app-start" style="flex:1;"></select>
+        </div>
+        <div class="input-row" style="margin-bottom:12px;">
+          <span class="input-label" style="min-width:44px;">End</span>
+          <select id="app-end" style="flex:1;"></select>
+        </div>
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runGraphApp('bfs')">BFS</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runGraphApp('dfs')">DFS</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runGraphApp('shortest')">Shortest Path</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runGraphApp('bipartite')">2-Coloring</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="runGraphApp('topo')">Topo Sort</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearAppHighlight()">Reset</button>
+        </div>
+        <div class="result-label">Output</div>
+        <div class="result-box" id="app-output" style="font-size:.82rem; min-height:76px;">&mdash;</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Graph Properties &amp; Theorems</div>
+      <div class="props-grid">
+        <div class="prop-item"><div class="prop-label">|V| Order</div><div class="prop-value" id="gp-v">0</div></div>
+        <div class="prop-item"><div class="prop-label">|E| Size</div><div class="prop-value" id="gp-e">0</div></div>
+        <div class="prop-item"><div class="prop-label" id="gp-hand-label">&Sigma; deg(v) = 2|E|</div><div class="prop-value" id="gp-hand">0 = 0</div></div>
+        <div class="prop-item"><div class="prop-label">Connected</div><div class="prop-value" id="gp-conn">&mdash;</div></div>
+        <div class="prop-item"><div class="prop-label">Acyclic</div><div class="prop-value" id="gp-acyclic">&mdash;</div></div>
+        <div class="prop-item"><div class="prop-label" id="gp-struct-label">Tree</div><div class="prop-value" id="gp-struct">&mdash;</div></div>
+        <div class="prop-item"><div class="prop-label">Bipartite</div><div class="prop-value" id="gp-bip">&mdash;</div></div>
+        <div class="prop-item"><div class="prop-label">Eulerian</div><div class="prop-value" id="gp-euler">&mdash;</div></div>
+      </div>
+      <div style="margin-top:14px;">
+        <div class="result-label">Degrees</div>
+        <div class="result-box" id="gp-degrees" style="font-size:.82rem;">&mdash;</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Adjacency Matrix A</div>
+      <div class="matrix-scroll adj-matrix" id="gp-matrix"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

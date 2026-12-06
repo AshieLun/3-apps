@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set Theory — Discrete Math I</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="inner-page">
+    <div class="page-topbar">
+      <div class="topbar-left">
+        <a class="back-btn" href="../index.html">&larr; Home</a>
+        <div class="page-title">Set <span>Theory</span></div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="resetSets()">Reset</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Input Sets</div>
+      <div class="input-row">
+        <span class="input-label">A =</span>
+        <input type="text" id="setA" placeholder="1, 2, 3, 4" value="1, 2, 3, 4" />
+      </div>
+      <div class="input-row">
+        <span class="input-label">B =</span>
+        <input type="text" id="setB" placeholder="3, 4, 5, 6" value="3, 4, 5, 6" />
+      </div>
+      <div class="btn-row" id="set-op-btns">
+        <button type="button" class="btn btn-secondary active-op" data-op="union" onclick="computeSet('union')">A &cup; B</button>
+        <button type="button" class="btn btn-secondary" data-op="inter" onclick="computeSet('inter')">A &cap; B</button>
+        <button type="button" class="btn btn-secondary" data-op="diffAB" onclick="computeSet('diffAB')">A &minus; B</button>
+        <button type="button" class="btn btn-secondary" data-op="diffBA" onclick="computeSet('diffBA')">B &minus; A</button>
+        <button type="button" class="btn btn-secondary" data-op="sym" onclick="computeSet('sym')">A &Delta; B</button>
+        <button type="button" class="btn btn-secondary" data-op="cart" onclick="computeSet('cart')">A &times; B</button>
+        <button type="button" class="btn btn-secondary" data-op="power" onclick="computeSet('power')">P(A)</button>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-title">Result</div>
+        <div id="set-result-area"></div>
+      </div>
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-title">Venn Diagram</div>
+        <canvas id="venn-canvas" width="360" height="220"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Cardinality &amp; Relations</div>
+      <div id="card-info"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truth Table — Discrete Math I</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="inner-page">
+    <div class="page-topbar">
+      <div class="topbar-left">
+        <a class="back-btn" href="../index.html">&larr; Home</a>
+        <div class="page-title">Truth <span>Table</span></div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="resetTruthTable()">Reset</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Logic Builder</span>
+        <span class="subtitle-label">Discrete Math Symbols</span>
+      </div>
+
+      <div class="tt-builder-grid">
+        <div class="tt-pad-group">
+          <button type="button" class="key-btn key-var" onclick="insertLogicToken('p')">p</button>
+          <button type="button" class="key-btn key-var" onclick="insertLogicToken('q')">q</button>
+          <button type="button" class="key-btn key-var" onclick="insertLogicToken('r')">r</button>
+          <button type="button" class="key-btn key-var" onclick="insertLogicToken('s')">s</button>
+          <button type="button" class="key-btn key-var" onclick="insertLogicToken('(')">(</button>
+          <button type="button" class="key-btn key-var" onclick="insertLogicToken(')')">)</button>
+        </div>
+
+        <div class="tt-pad-group">
+          <button type="button" class="key-btn" onclick="insertLogicToken('\u00AC')"><span class="sym">&not;</span><span class="lbl">NOT</span></button>
+          <button type="button" class="key-btn" onclick="insertLogicToken(' \u2227 ')"><span class="sym">&and;</span><span class="lbl">AND</span></button>
+          <button type="button" class="key-btn" onclick="insertLogicToken(' \u2228 ')"><span class="sym">&or;</span><span class="lbl">OR</span></button>
+          <button type="button" class="key-btn" onclick="insertLogicToken(' \u2295 ')"><span class="sym">&oplus;</span><span class="lbl">XOR</span></button>
+          <button type="button" class="key-btn" onclick="insertLogicToken(' \u2192 ')"><span class="sym">&rarr;</span><span class="lbl">IF-THEN</span></button>
+          <button type="button" class="key-btn" onclick="insertLogicToken(' \u2194 ')"><span class="sym">&harr;</span><span class="lbl">IFF</span></button>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="tt-expr" placeholder="p &rarr; q" value="p &#8594; q" />
+        <button type="button" class="btn btn-primary" onclick="generateTruthTable()">Evaluate</button>
+        <button type="button" class="btn btn-secondary" onclick="backspaceTruthTable()" title="Backspace">&#x232B;</button>
+        <button type="button" class="btn btn-secondary" onclick="clearTruthTable()">Clear</button>
+        <button type="button" class="btn btn-secondary" onclick="resetTruthTable()">Reset</button>
+      </div>
+
+      <div class="chip-row" id="example-chips"></div>
+      <div id="tt-status"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Truth Table</span>
+        <span class="subtitle-label">Step-by-Step (T &rarr; F)</span>
+      </div>
+      <div id="tt-tester"></div>
+      <div class="table-scroll" id="tt-table-wrap"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
